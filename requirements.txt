@@ -1,0 +1,15 @@
+# NOTE: on Windows ARM64 (no MSVC/CMake build tools available), XGBoost,
+# LightGBM, CatBoost and pyarrow all fail to build from source. The pipeline
+# uses scikit-learn's HistGradientBoostingClassifier as the gradient-boosting
+# entry instead, and pickle (.pkl) instead of parquet for storage. If you are
+# on a standard x86_64 machine, feel free to `pip install xgboost lightgbm
+# catboost pyarrow` and they will be auto-detected and included by
+# ml/compare_models.py.
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+fastapi>=0.110
+uvicorn>=0.29
+requests>=2.31
+pydantic>=2.6
